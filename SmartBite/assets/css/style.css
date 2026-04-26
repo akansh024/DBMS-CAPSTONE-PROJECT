@@ -1,0 +1,309 @@
+:root {
+    --bg: #fff8f4;
+    --surface: rgba(255, 255, 255, 0.78);
+    --surface-solid: #ffffff;
+    --surface-soft: #fff1e8;
+    --text: #1d1c22;
+    --muted: #6e6b79;
+    --primary: #ff5a36;
+    --primary-dark: #e64520;
+    --secondary: #15243b;
+    --accent: #ffca6b;
+    --success: #0f9d74;
+    --border: rgba(21, 36, 59, 0.08);
+    --shadow: 0 20px 60px rgba(20, 36, 59, 0.12);
+}
+
+html[data-theme="dark"] {
+    --bg: #0e1420;
+    --surface: rgba(16, 24, 38, 0.82);
+    --surface-solid: #141e2f;
+    --surface-soft: #172236;
+    --text: #f7f8fc;
+    --muted: #aeb5c2;
+    --primary: #ff784f;
+    --primary-dark: #ff5a36;
+    --secondary: #f7f8fc;
+    --accent: #ffd37c;
+    --success: #34d399;
+    --border: rgba(255, 255, 255, 0.08);
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
+}
+
+body {
+    background:
+        radial-gradient(circle at top left, rgba(255, 173, 96, 0.26), transparent 22%),
+        radial-gradient(circle at top right, rgba(70, 155, 255, 0.14), transparent 24%),
+        linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--bg) 88%, #f0f4ff 12%));
+    color: var(--text);
+    font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.smartbite-nav {
+    background: linear-gradient(135deg, rgba(13, 22, 36, 0.92), rgba(34, 17, 29, 0.88));
+    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14);
+}
+
+.brand-mark,
+.icon-chip {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    color: #23180f;
+    box-shadow: 0 12px 24px rgba(255, 90, 54, 0.35);
+}
+
+.hero-section,
+.auth-card,
+.glass-card,
+.admin-panel,
+.metric-card,
+.table-card,
+.checkout-panel {
+    background: var(--surface);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    border-radius: 28px;
+}
+
+.hero-section {
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-section::after {
+    content: "";
+    position: absolute;
+    inset: auto -60px -60px auto;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 202, 107, 0.5), transparent 70%);
+}
+
+.hero-badge,
+.stat-badge,
+.chip {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.56);
+    border: 1px solid var(--border);
+    color: var(--secondary);
+    font-weight: 700;
+}
+
+html[data-theme="dark"] .hero-badge,
+html[data-theme="dark"] .stat-badge,
+html[data-theme="dark"] .chip {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text);
+}
+
+.hero-title,
+.section-title {
+    font-family: "Outfit", sans-serif;
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+.hero-title {
+    font-size: clamp(2.7rem, 6vw, 4.9rem);
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary), #ff9b3f);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.btn-brand {
+    background: linear-gradient(135deg, var(--primary), #ff864c);
+    border: none;
+    color: white;
+    padding: 0.9rem 1.4rem;
+    border-radius: 16px;
+    box-shadow: 0 12px 24px rgba(255, 90, 54, 0.25);
+}
+
+.btn-brand:hover {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+    color: white;
+}
+
+.btn-soft {
+    background: var(--surface-soft);
+    color: var(--secondary);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+}
+
+.section-space {
+    padding: 5rem 0;
+}
+
+.food-card,
+.restaurant-card,
+.feature-card,
+.testimonial-card,
+.cart-card,
+.order-card,
+.profile-card {
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.food-card:hover,
+.restaurant-card:hover,
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 64px rgba(20, 36, 59, 0.18);
+}
+
+.card-image {
+    height: 220px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.avatar-stack span {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: -10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffd5c8, #fff1cd);
+    border: 2px solid white;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.search-panel {
+    margin-top: -50px;
+    position: relative;
+    z-index: 2;
+}
+
+.progress.smart-progress {
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 90, 54, 0.12);
+}
+
+.progress.smart-progress .progress-bar {
+    background: linear-gradient(90deg, var(--primary), #fcb045);
+}
+
+.footer-section {
+    background: linear-gradient(135deg, rgba(21, 36, 59, 0.97), rgba(18, 18, 28, 0.96));
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.footer-section a,
+.footer-section p {
+    display: block;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 0.65rem;
+}
+
+.page-banner {
+    padding: 4rem 0 3rem;
+}
+
+.badge-soft {
+    background: rgba(255, 90, 54, 0.12);
+    color: var(--primary);
+    border-radius: 999px;
+    padding: 8px 12px;
+}
+
+.order-status {
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.status-Pending,
+.status-Preparing,
+.status-Cooking {
+    background: rgba(255, 193, 7, 0.15);
+    color: #8a5b00;
+}
+
+.status-Out-for-Delivery {
+    background: rgba(13, 110, 253, 0.12);
+    color: #0d6efd;
+}
+
+.status-Delivered {
+    background: rgba(15, 157, 116, 0.12);
+    color: var(--success);
+}
+
+.status-Cancelled {
+    background: rgba(220, 53, 69, 0.12);
+    color: #dc3545;
+}
+
+.admin-sidebar {
+    min-height: 100vh;
+    background: linear-gradient(180deg, #111c2e, #0d1019);
+    color: #f9fafc;
+}
+
+.admin-sidebar a {
+    color: rgba(255, 255, 255, 0.75);
+    display: block;
+    padding: 12px 14px;
+    border-radius: 14px;
+    margin-bottom: 8px;
+}
+
+.admin-sidebar a.active,
+.admin-sidebar a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+}
+
+.table thead th {
+    color: var(--muted);
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.floating-badge {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+}
+
+.notification-item {
+    border-left: 4px solid var(--primary);
+}
+
+@media (max-width: 991px) {
+    .search-panel {
+        margin-top: 2rem;
+    }
+}
